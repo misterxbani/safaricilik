@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e7f3e8">
+<title>Safari Cilik | Tebak Hewan</title>
+<meta name="description" content="Belajar mengenal hewan melalui siluet, suara dan gambar.">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <a class="brand" href="#" id="homeBtn" aria-label="Safari Cilik, pilih kategori">
+  <span class="brand-icon" aria-hidden="true">🐾</span>
+  <span class="brand-name">Safari<span> Cilik</span><small>Belajar sambil bermain</small></span>
+ </a>
+ <div class="top-actions">
+  <button class="tool-btn" id="collectionsBtn" hidden aria-label="Buka koleksi hewan"><span aria-hidden="true">📗</span><span class="top-label">Koleksi</span></button>
+  <button class="tool-btn sound-toggle" id="muteBtn" aria-label="Matikan suara" aria-pressed="false"><span id="muteIcon" aria-hidden="true">🔊</span></button>
+ </div>
+</header>
+<main class="game-shell">
+ <section id="categoryHome" class="category-home" aria-label="Pilih dunia hewan">
+  <div class="welcome"><h1>Ayo, kenali hewan!</h1><p>Pilih dunia hewan yang ingin kamu jelajahi.</p></div>
+  <div class="world-cards">
+   <button class="world-card land-world" data-category="land"><span class="world-art"><span id="landPreview" class="animal"></span><span id="landPreview2" class="animal"></span></span><span class="world-copy"><strong>Hewan Darat</strong><small>4 set · 44 hewan</small><span class="world-count" id="landHomeCount">0 dari 44 ditemukan</span></span><span class="world-play">Ayo bermain!</span></button>
+   <button class="world-card water-world" data-category="water"><span class="world-art"><span id="waterPreview" class="animal"></span><span id="waterPreview2" class="animal"></span></span><span class="world-copy"><strong>Hewan Air</strong><small>4 set · 44 hewan</small><span class="world-count" id="waterHomeCount">0 dari 44 ditemukan</span></span><span class="world-play">Ayo bermain!</span></button>
+   <button class="world-card flight-world" data-category="flight"><span class="world-art"><span id="flightPreview" class="animal"></span><span id="flightPreview2" class="animal"></span></span><span class="world-copy"><strong>Hewan Terbang</strong><small>4 set · 44 hewan</small><span class="world-count" id="flightHomeCount">0 dari 44 ditemukan</span></span><span class="world-play">Ayo bermain!</span></button>
+  </div>
+ </section>
+ <section id="playArea" hidden>
+ <nav class="category-nav" aria-label="Kategori hewan">
+  <button class="category-btn" type="button" data-category="land" aria-pressed="true"><span aria-hidden="true">🦁</span><strong>Hewan Darat</strong></button>
+  <button class="category-btn" type="button" data-category="water" aria-pressed="false"><span aria-hidden="true">🐬</span><strong>Hewan Air</strong></button>
+  <button class="category-btn" type="button" data-category="flight" aria-pressed="false"><span aria-hidden="true">🦋</span><strong>Hewan Terbang</strong></button>
+ </nav>
+ <div class="intro">
+  <div><p class="eyebrow"><span class="dot"></span> <span id="categoryTitle">HEWAN DARAT</span></p><h1>Hewan apakah ini?</h1><p class="intro-desc" id="introDesc">Lihat bentuknya, dengarkan suaranya, lalu tebak!</p></div>
+  <button class="star-pill" id="scoreBtn" aria-label="Bintang yang diperoleh"><span aria-hidden="true">⭐</span><span><strong id="score">0</strong><small>bintang</small></span></button>
+ </div>
+ <div class="set-selector" role="group" aria-label="Pilih set hewan">
+  <button class="set-btn active" id="set1Btn" aria-pressed="true"><span class="set-icon" aria-hidden="true">🐄</span><span><strong>Set 1</strong><small>11 hewan</small></span><span class="set-count" id="set1Count">0/11</span></button>
+  <button class="set-btn" id="set2Btn" aria-pressed="false"><span class="set-icon" aria-hidden="true">🐼</span><span><strong>Set 2</strong><small>11 hewan</small></span><span class="set-count" id="set2Count">0/11</span></button>
+  <button class="set-btn" id="set3Btn" aria-pressed="false"><span class="set-icon" aria-hidden="true">🐪</span><span><strong>Set 3</strong><small>11 hewan</small></span><span class="set-count" id="set3Count">0/11</span></button>
+  <button class="set-btn" id="set4Btn" aria-pressed="false"><span class="set-icon" aria-hidden="true">🐻</span><span><strong>Set 4</strong><small>11 hewan</small></span><span class="set-count" id="set4Count">0/11</span></button>
+ </div>
+ <div class="progress-wrap" aria-label="Kemajuan permainan">
+  <div class="progress-text"><span>Petualanganmu</span><strong><span id="number">1</span> / <span id="total">11</span> hewan</strong></div>
+  <div class="progress-track" role="progressbar" aria-label="Hewan selesai" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><div id="progressBar"></div></div>
+ </div>
+ <section class="game-card" id="game" aria-label="Permainan tebak hewan">
+  <div class="stage">
+    <div class="scene" id="scene">
+     <span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="sun">☀</span>
+     <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
+     <span class="grass grass-one">✿</span><span class="grass grass-two">✿</span><span class="grass grass-three">✿</span>
+     <div class="animal-shadow"></div>
+     <div class="water-decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span></span><span></span></div>
+     <div class="animal hero-animal silhouette" id="mysteryAnimal" aria-label="Siluet hewan misterius"></div>
+     <span class="mystery-mark" id="mysteryMark">?</span>
+     <div class="sparkles" id="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✧</span><span>✦</span></div>
+    </div>
+    <div class="sound-panel">
+     <div class="sound-doodle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+     <h2 id="soundHeading">Dengar suaranya!</h2>
+     <p id="soundSub">Petunjuk untukmu</p>
+     <button class="listen-btn" id="listenBtn" aria-label="Dengarkan suara hewan"><span class="listen-icon" aria-hidden="true">🔊</span><span id="listenText">Putar suara</span></button>
+     <button class="help-btn" id="helpBtn"> <span aria-hidden="true">?</span> <span>Dengar instruksi</span></button>
+    </div>
+  </div>
+  <div class="answer-area">
+   <div class="answer-head"><h2 id="answerTitle">Pilih gambar yang cocok</h2><p id="status" role="status" aria-live="polite"></p></div>
+   <div class="options" id="options" role="group" aria-label="Pilihan gambar hewan"></div>
+   <div class="result" id="result" hidden>
+    <div class="result-info"><span class="result-star">⭐</span><div><strong id="resultName"></strong><small id="englishName"></small></div><button class="replay-btn" id="replayBtn" aria-label="Putar ulang jawaban dan suara hewan">🔊</button></div>
+    <button class="next-btn" id="nextBtn">Lanjut <span aria-hidden="true">🐾</span></button>
+   </div>
+  </div>
+ </section>
+ <section class="end-card" id="endCard" hidden>
+   <div class="end-emoji">🏆</div><h1>Hebat, penjelajah cilik!</h1><p id="endMessage">Kamu berhasil mengenali semua hewan di Set 1.</p>
+   <div class="end-score"><span>⭐</span> <strong id="endScore">11</strong> bintang</div>
+   <div id="endAnimals" class="end-animals"></div>
+   <button class="next-btn" id="againBtn">Main lagi 🐾</button>
+   <button class="secondary-btn" id="otherSetBtn">Main Set 2</button>
+   <button class="secondary-btn" id="endCollectionBtn">Lihat koleksi</button>
+ </section>
+ </section>
+ <div class="footer" id="footer"><span>🍃</span> Temukan teman baru di dunia hewan! <span>🍃</span></div>
+</main>
+<dialog class="start-dialog" id="startDialog">
+ <span class="start-icon" aria-hidden="true">🐾</span>
+ <h2>Ayo, bermain!</h2>
+ <p>Dengarkan suara dan tebak hewannya.</p>
+ <button class="next-btn" id="startVoiceBtn">Mulai bermain 🔊</button>
+ <button class="start-silent" id="startSilentBtn">Mulai tanpa suara</button>
+</dialog>
+<dialog class="collection-dialog" id="collectionDialog">
+ <div class="dialog-header"><div><h2 id="collectionTitle">Koleksi hewan</h2><p id="collectionCount"></p></div><button class="close-btn" id="closeCollection" aria-label="Tutup koleksi">✕</button></div>
+ <div id="collectionGrid"></div>
+ <button class="next-btn close-bottom" id="closeBottom">Kembali bermain</button>
+ <details class="credits" id="landCredits"><summary>Sumber audio</summary><p>Suara monyet: rekaman Coudé, Ferrari, Rodà, Maranesi, Borelli, Veroni, Monti, Rozzi dan Fogassi (2011), <a href="https://commons.wikimedia.org/wiki/File:Neurons-Controlling-Voluntary-Vocalization-in-the-Macaque-Ventral-Premotor-Cortex-pone.0026822.s003.ogv" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>. Audio diekstrak dan dinormalisasi. Suara lainnya juga berasal dari Google animal sounds.</p>
+ <p>Set 3: suara semut berupa rekaman getaran sarang oleh <a href="https://freesound.org/people/yks/sounds/60057/" target="_blank" rel="noopener">yks</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), cicak oleh <a href="https://commons.wikimedia.org/wiki/File:HouseGeckoChirp.ogg" target="_blank" rel="noopener">Glueball</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), ular oleh <a href="https://freesound.org/people/JesterWhoo/sounds/706977/" target="_blank" rel="noopener">JesterWhoo</a>, buaya oleh <a href="https://freesound.org/people/iwanPlays/sounds/511430/" target="_blank" rel="noopener">iwanPlays</a>, keledai oleh <a href="https://freesound.org/people/TheKingOfGeeks360/sounds/787564/" target="_blank" rel="noopener">TheKingOfGeeks360</a> (ketiganya <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>), biawak oleh <a href="https://www.inaturalist.org/observations/74917561" target="_blank" rel="noopener">Gregory Askew</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC</a>, penggunaan nonkomersial). Cuplikan rekaman dipotong, dikonversi dan dinormalisasi. Rekaman cicak hasil konversi tetap berlisensi CC BY-SA 3.0.</p>
+ <p>Set 4: beruang oleh <a href="https://freesound.org/people/YleArkisto/sounds/249441/" target="_blank" rel="noopener">YleArkisto</a> (CC BY 4.0), musang oleh <a href="https://www.inaturalist.org/observations/394001171" target="_blank" rel="noopener">amila_salgado2025</a> (CC BY-NC), rubah dan rusa oleh British Library (<a href="https://commons.wikimedia.org/wiki/File:Red_Fox_(Vulpes_vulpes)_(W1CDR0001529_BD12).ogg" target="_blank" rel="noopener">rubah</a>, <a href="https://commons.wikimedia.org/wiki/File:Red_Deer_(Cervus_elaphus)_(W1CDR0001424_BD3).ogg" target="_blank" rel="noopener">rusa</a>, CC BY-SA 4.0), kanguru oleh <a href="https://www.inaturalist.org/observations/90234031" target="_blank" rel="noopener">Lauren Leviston</a> (CC BY-NC), koala oleh <a href="https://www.inaturalist.org/observations/37642590" target="_blank" rel="noopener">Sandy, Urliup Wildlife Sanctuary / L. Clere</a> (CC BY-NC), gorila oleh <a href="https://freesound.org/people/museuciencies/sounds/505991/" target="_blank" rel="noopener">museuciencies, Glòria Masó dan Diana Escobar</a> (CC BY-NC 4.0), tupai oleh <a href="https://commons.wikimedia.org/wiki/File:Fivestripedsquirrel.ogg" target="_blank" rel="noopener">L. Shyamal</a> (CC BY 3.0), citah oleh <a href="https://www.inaturalist.org/observations/298525215" target="_blank" rel="noopener">Jocele Capaldo</a> (CC BY-NC), tikus oleh <a href="https://freesound.org/people/berboberbo/sounds/727114/" target="_blank" rel="noopener">berboberbo</a> (CC0), dan landak mini dari Google animal sounds. Cuplikan audio dipotong, disaring sesuai kebutuhan, dan dinormalisasi. Audio jawaban menggabungkan narasi dan rekaman hewan. Lisensi sumber tetap berlaku pada rekaman dan hasil adaptasinya, termasuk <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> dan <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC</a> (nonkomersial).</p></details>
+<details class="credits" id="clueCredits" hidden><summary>Sumber rekaman suara</summary><p>Rekaman asli dipotong dan disesuaikan volumenya. Lisensi sumber tetap berlaku pada cuplikan. Rekaman CC BY-NC untuk penggunaan pendidikan nonkomersial.</p><ul id="extraSoundCredits"></ul></details>
+</dialog>
+<div id="confetti" aria-hidden="true"></div>
+<audio id="animalAudio" preload="none"></audio>
+<audio id="voiceAudio" preload="none"></audio>
+</div>
+<script src="water-data.js?v=7"></script>
+<script src="flight-data.js?v=7"></script>
+<script src="sound-sources.js?v=7"></script>
+<script src="game.js?v=7"></script>
+</body>
+</html>
